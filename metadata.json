@@ -1,0 +1,6 @@
+{
+  "name": "Koma",
+  "description": "Acervo editorial, leitor de mangás e estúdio local para publicar capítulos traduzidos em português.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

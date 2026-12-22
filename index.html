@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Koma Scan — Leitor de Mangás e Webtoons</title>
+    <meta
+      name="description"
+      content="Site de scans em HTML e CSS puro com visual escuro estilo webtoon, catálogo filtrável, favoritos e leitor vertical."
+    />
+    <meta property="og:title" content="Koma Scan — Leitor de Mangás e Webtoons" />
+    <meta
+      property="og:description"
+      content="Site de scans em HTML e CSS puro com visual escuro estilo webtoon, catálogo filtrável, favoritos e leitor vertical."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Top Bar (3 zonas: Marca · Links · Ação principal) -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="#inicio" class="brand" data-view-link="inicio">
+          Koma Scan<span class="brand__dot">.</span>
+        </a>
+
+        <nav class="nav" aria-label="Navegação principal">
+          <button type="button" class="nav__link is-active" data-view="inicio">
+            Início
+          </button>
+          <button type="button" class="nav__link" data-view="lancamentos">
+            Lançamentos
+          </button>
+          <button type="button" class="nav__link" data-view="catalogo">
+            Catálogo
+          </button>
+          <button type="button" class="nav__link" data-view="favoritos">
+            Favoritos
+          </button>
+        </nav>
+
+        <button type="button" class="btn btn--primary" id="btn-quick-read">
+          Ler Destaque
+        </button>
+      </div>
+    </header>
+
+    <!-- Navegação compacta no celular -->
+    <nav class="mobile-nav" aria-label="Navegação móvel">
+      <button type="button" class="mobile-nav__link is-active" data-view="inicio">
+        Início
+      </button>
+      <button type="button" class="mobile-nav__link" data-view="lancamentos">
+        Lançamentos
+      </button>
+      <button type="button" class="mobile-nav__link" data-view="catalogo">
+        Catálogo
+      </button>
+      <button type="button" class="mobile-nav__link" data-view="favoritos">
+        Favoritos
+      </button>
+    </nav>
+
+    <main id="app-main">
+      <!-- VISÃO: INÍCIO -->
+      <section class="view is-active" id="view-inicio">
+        <!-- Hero Spotlight -->
+        <div class="hero">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="container hero__grid">
+            <div class="hero__content">
+              <div class="meta-line" id="hero-meta"></div>
+              <h1 class="hero__title" id="hero-title"></h1>
+              <p class="hero__synopsis" id="hero-synopsis"></p>
+              <div class="hero__credits" id="hero-credits"></div>
+
+              <div class="hero__actions">
+                <button type="button" class="btn btn--primary btn--lg" id="hero-read-btn">
+                  Ler Capítulo 1
+                </button>
+                <button type="button" class="btn-link" id="hero-detail-btn">
+                  Ver capítulos e sinopse →
+                </button>
+              </div>
+            </div>
+
+            <div class="hero__cover-wrap">
+              <button
+                type="button"
+                class="hero__cover-btn"
+                id="hero-cover-btn"
+                aria-label="Abrir capítulo em destaque"
+              >
+                <img
+                  id="hero-cover-img"
+                  src=""
+                  alt="Capa em destaque"
+                  referrerpolicy="no-referrer"
+                />
+              </button>
+            </div>
+          </div>
+
+          <!-- Faixa de métricas -->
+          <div class="container">
+            <dl class="stats-strip" id="hero-stats"></dl>
+          </div>
+        </div>
+
+        <!-- Atualizações recentes -->
+        <section class="section">
+          <div class="container">
+            <div class="section__head">
+              <div>
+                <h2 class="section__title">Atualizações recentes</h2>
+                <p class="section__sub">
+                  Últimos capítulos publicados com leitura vertical contínua.
+                </p>
+              </div>
+              <button type="button" class="btn-link" data-view="lancamentos">
+                Ver cronograma →
+              </button>
+            </div>
+
+            <div class="updates-grid" id="home-updates"></div>
+          </div>
+        </section>
+
+        <!-- Populares da scan -->
+        <section class="section section--alt">
+          <div class="container">
+            <div class="section__head">
+              <div>
+                <h2 class="section__title">Catálogo em destaque</h2>
+                <p class="section__sub">
+                  Selecione uma obra para ler ou salvar na sua lista.
+                </p>
+              </div>
+              <button type="button" class="btn-link" data-view="catalogo">
+                Explorar tudo →
+              </button>
+            </div>
+
+            <div class="cards-grid" id="home-catalog"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- VISÃO: LANÇAMENTOS -->
+      <section class="view" id="view-lancamentos">
+        <div class="container section">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">Cronograma</p>
+              <h2 class="section__title section__title--lg">Lançamentos em PT-BR</h2>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="releases-table">
+              <thead>
+                <tr>
+                  <th>Obra</th>
+                  <th>Capítulo</th>
+                  <th>Tradução</th>
+                  <th>Páginas</th>
+                  <th>Publicado</th>
+                  <th class="text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="releases-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISÃO: CATÁLOGO -->
+      <section class="view" id="view-catalogo">
+        <div class="container section">
+          <div class="section__head section__head--stack">
+            <div>
+              <p class="eyebrow">Acervo completo</p>
+              <h2 class="section__title section__title--lg">Catálogo</h2>
+            </div>
+
+            <div class="toolbar">
+              <label class="search-field">
+                <span class="sr-only">Buscar obra ou autor</span>
+                <input
+                  type="search"
+                  id="catalog-search"
+                  placeholder="Buscar título, autor ou gênero..."
+                />
+              </label>
+
+              <select id="catalog-sort" aria-label="Ordenar obras" class="select">
+                <option value="recentes">Mais recentes</option>
+                <option value="az">Ordem A–Z</option>
+                <option value="capitulos">Mais capítulos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="genre-filters" role="tablist" aria-label="Filtrar por gênero"></div>
+
+          <div class="cards-grid" id="full-catalog"></div>
+          <p class="empty-state" id="catalog-empty" hidden>
+            Nenhuma obra encontrada para essa busca ou gênero.
+          </p>
+        </div>
+      </section>
+
+      <!-- VISÃO: FAVORITOS -->
+      <section class="view" id="view-favoritos">
+        <div class="container section">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">Biblioteca pessoal</p>
+              <h2 class="section__title section__title--lg">Favoritos e histórico</h2>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <h3 class="subsection__title">Continuar leitura</h3>
+            <div class="history-grid" id="history-list"></div>
+          </div>
+
+          <div class="subsection">
+            <h3 class="subsection__title">Obras salvas</h3>
+            <div class="cards-grid" id="favorites-grid"></div>
+            <p class="empty-state" id="favorites-empty" hidden>
+              Você ainda não salvou nenhuma obra. Clique no ícone de marcador em qualquer capa.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé limpo -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p class="footer__copy">
+          <strong>Koma Scan<span class="brand__dot">.</span></strong>
+          Template estático em HTML, CSS e JS puro pronto para GitHub Pages.
+        </p>
+        <div class="footer__links">
+          <button type="button" class="footer__link" data-view="catalogo">
+            Catálogo
+          </button>
+          <button type="button" class="footer__link" data-view="lancamentos">
+            Lançamentos
+          </button>
+          <button type="button" class="footer__link" data-view="favoritos">
+            Favoritos
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal de detalhes da obra -->
+    <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <button type="button" class="modal__close" id="modal-close" aria-label="Fechar detalhes">
+          ✕
+        </button>
+        <div class="modal__grid">
+          <div class="modal__cover-col">
+            <div class="modal__cover" id="modal-cover"></div>
+            <button type="button" class="btn btn--secondary btn--full" id="modal-fav-btn">
+              Salvar nos favoritos
+            </button>
+          </div>
+
+          <div class="modal__info">
+            <div class="meta-line" id="modal-meta"></div>
+            <h2 class="modal__title" id="modal-title"></h2>
+            <p class="modal__synopsis" id="modal-synopsis"></p>
+            <dl class="modal__specs" id="modal-specs"></dl>
+
+            <div class="modal__cta-row">
+              <button type="button" class="btn btn--primary" id="modal-read-btn">
+                Começar leitura
+              </button>
+            </div>
+
+            <h3 class="modal__chapters-title" id="modal-chapters-title">Capítulos</h3>
+            <ul class="chapter-list" id="modal-chapters"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leitor vertical estilo Webtoon -->
+    <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Leitor de capítulos">
+      <div class="reader__progress">
+        <div class="reader__progress-bar" id="reader-progress-bar"></div>
+      </div>
+
+      <header class="reader__bar">
+        <div class="reader__bar-left">
+          <button type="button" class="btn btn--ghost" id="reader-close">
+            ← Voltar
+          </button>
+          <div class="reader__titles">
+            <strong id="reader-series-title"></strong>
+            <span id="reader-chapter-title"></span>
+          </div>
+        </div>
+
+        <div class="reader__controls">
+          <select id="reader-chapter-select" class="select select--compact" aria-label="Escolher capítulo"></select>
+          <button type="button" class="btn btn--ghost btn--compact" id="reader-zoom-out" title="Diminuir largura">
+            −
+          </button>
+          <span class="reader__zoom-label" id="reader-zoom-label">760px</span>
+          <button type="button" class="btn btn--ghost btn--compact" id="reader-zoom-in" title="Aumentar largura">
+            +
+          </button>
+          <select id="reader-theme-select" class="select select--compact" aria-label="Fundo do leitor">
+            <option value="dark">Escuro</option>
+            <option value="oled">Preto OLED</option>
+            <option value="paper">Papel</option>
+          </select>
+        </div>
+      </header>
+
+      <div class="reader__scroll" id="reader-scroll">
+        <div class="reader__strip" id="reader-strip"></div>
+
+        <div class="reader__end">
+          <button type="button" class="btn btn--secondary" id="reader-prev-ch">
+            ← Capítulo anterior
+          </button>
+          <button type="button" class="btn btn--primary" id="reader-next-ch">
+            Próximo capítulo →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
